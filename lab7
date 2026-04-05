@@ -1,0 +1,93 @@
+#include <iostream>
+#include <iomanip>
+
+using namespace std;
+
+// 1. КОНСТАНТИ МАЮТЬ БУТИ ТУТ (НА САМОМУ ПОЧАТКУ)
+const int MAX_M = 50;
+const int MAX_N = 50;
+
+// 2. ПРОТОТИПИ ФУНКЦІЙ
+void inputMatrix(int matrix[MAX_M][MAX_N], int &rows, int &cols);
+void outputMatrix(const int matrix[MAX_M][MAX_N], int rows, int cols);
+int findLastRowWithMaxDuplicates(const int matrix[MAX_M][MAX_N], int rows, int cols);
+void deleteColumnK(int matrix[MAX_M][MAX_N], int rows, int &cols, int k);
+void task1();
+void task2();
+
+// 3. ГОЛОВНА ФУНКЦІЯ
+int main() {
+    int choice;
+    do {
+        cout << "\n--- MENU ---\n1. Task 1 (Matrix40)\n2. Task 2 (Matrix62)\n0. Exit\nChoice: ";
+        if (!(cin >> choice)) {
+            cin.clear();
+            cin.ignore(10000, '\n');
+            continue;
+        }
+        if (choice == 1) task1();
+        else if (choice == 2) task2();
+    } while (choice != 0);
+    return 0;
+}
+
+// 4. РЕАЛІЗАЦІЯ ФУНКЦІЙ (ВАШІ ПОМИЛКИ БУЛИ ТУТ, БО ЦЕЙ БЛОК НЕ БАЧИВ ВЕРХНЮ ЧАСТИНУ)
+
+void inputMatrix(int matrix[MAX_M][MAX_N], int &rows, int &cols) {
+    cout << "Enter rows and cols (2-50): ";
+    cin >> rows >> cols;
+    for (int i = 0; i < rows; i++)
+        for (int j = 0; j < cols; j++)
+            cin >> matrix[i][j];
+}
+
+void outputMatrix(const int matrix[MAX_M][MAX_N], int rows, int cols) {
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) cout << setw(4) << matrix[i][j];
+        cout << endl;
+    }
+}
+
+int findLastRowWithMaxDuplicates(const int matrix[MAX_M][MAX_N], int rows, int cols) {
+    int lastRowIndex = 1;
+    int maxDupGlobal = 0;
+    for (int i = 0; i < rows; i++) {
+        int maxInRow = 0;
+        for (int j = 0; j < cols; j++) {
+            int count = 0;
+            for (int k = 0; k < cols; k++) if (matrix[i][j] == matrix[i][k]) count++;
+            if (count > maxInRow) maxInRow = count;
+        }
+        if (maxInRow >= maxDupGlobal) {
+            maxDupGlobal = maxInRow;
+            lastRowIndex = i + 1;
+        }
+    }
+    return lastRowIndex;
+}
+
+void task1() {
+    int matr[MAX_M][MAX_N];
+    int r, c;
+    inputMatrix(matr, r, c);
+    outputMatrix(matr, r, c);
+    cout << "Result Row: " << findLastRowWithMaxDuplicates(matr, r, c) << endl;
+}
+
+void deleteColumnK(int matrix[MAX_M][MAX_N], int rows, int &cols, int k) {
+    for (int i = 0; i < rows; i++)
+        for (int j = k - 1; j < cols - 1; j++)
+            matrix[i][j] = matrix[i][j + 1];
+    cols--;
+}
+
+void task2() {
+    int matr[MAX_M][MAX_N];
+    int r, c, k;
+    inputMatrix(matr, r, c);
+    outputMatrix(matr, r, c);
+    cout << "Enter column to delete: ";
+    cin >> k;
+    deleteColumnK(matr, r, c, k);
+    outputMatrix(matr, r, c);
+}
